@@ -3,6 +3,7 @@
 ====================================
 Alert Type : BRUTE_FORCE
 Source IP  : 185.23.44.10
+Username   : admin
 Attempts   : 5
 ====================================
 

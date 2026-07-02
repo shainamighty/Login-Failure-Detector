@@ -7,16 +7,20 @@ def detect_brute_force(events, threshold=5):
             ip = event["ip"]
 
             if ip not in failed_attempts:
-                failed_attempts[ip] = 0
+                failed_attempts[ip] = {
+                    "attempts": 0,
+                    "username": event["username"]
+                }
 
-            failed_attempts[ip] += 1
+            failed_attempts[ip]["attempts"] += 1
 
-    for ip, attempts in failed_attempts.items():
-        if attempts >= threshold:
+    for ip, data in failed_attempts.items():
+        if data["attempts"] >= threshold:
             alerts.append({
                 "type": "BRUTE_FORCE",
                 "ip": ip,
-                "attempts": attempts
+                "username": data["username"],
+                "attempts": data["attempts"]
             })
 
-    return alerts
+    return alerts        

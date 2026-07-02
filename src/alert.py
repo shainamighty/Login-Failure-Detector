@@ -6,6 +6,7 @@ def save_alerts(alerts, report_file):
             file.write("=" * 36 + "\n")
             file.write(f"Alert Type : {alert['type']}\n")
             file.write(f"Source IP  : {alert['ip']}\n")
+            file.write(f"Username   : {alert['username']}\n")
             file.write(f"Attempts   : {alert['attempts']}\n")
             file.write("=" * 36 + "\n\n")
 
@@ -20,5 +21,6 @@ def display_alerts(alerts):
         print("=" * 36)
         print(f"Alert Type : {alert['type']}")
         print(f"Source IP  : {alert['ip']}")
+        print(f"Username   : {alert['username']}")
         print(f"Attempts   : {alert['attempts']}")
         print("=" * 36)            
