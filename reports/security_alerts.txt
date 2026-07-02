@@ -2,8 +2,10 @@
         SECURITY ALERT
 ====================================
 Alert Type : BRUTE_FORCE
+Severity   : LOW
 Source IP  : 185.23.44.10
 Username   : admin
 Attempts   : 5
+Last Seen  : 2026-06-26 10:01:25
 ====================================
 
