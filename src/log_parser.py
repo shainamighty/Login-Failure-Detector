@@ -1,4 +1,6 @@
 def read_logs(file_path):
+    events = []
+    
     with open(file_path, "r") as file:
         for line in file:
             parts = line.strip().split("|")
@@ -10,7 +12,6 @@ def read_logs(file_path):
                 "ip": parts[3].strip()
             }
 
-            print(event)
-
-
-read_logs("data/auth.log")
+            events.append(event)
+    
+    return events

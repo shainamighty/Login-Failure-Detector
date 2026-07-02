@@ -1,0 +1,10 @@
+def save_alerts(alerts, report_file):
+    with open(report_file, "w") as file:
+        for alert in alerts:
+            file.write("=" * 36 + "\n")
+            file.write("        SECURITY ALERT\n")
+            file.write("=" * 36 + "\n")
+            file.write(f"Alert Type : {alert['type']}\n")
+            file.write(f"Source IP  : {alert['ip']}\n")
+            file.write(f"Attempts   : {alert['attempts']}\n")
+            file.write("=" * 36 + "\n\n")
