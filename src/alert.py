@@ -8,3 +8,17 @@ def save_alerts(alerts, report_file):
             file.write(f"Source IP  : {alert['ip']}\n")
             file.write(f"Attempts   : {alert['attempts']}\n")
             file.write("=" * 36 + "\n\n")
+
+def display_alerts(alerts):
+    if not alerts:
+        print("No security alerts detected.")
+        return
+
+    for alert in alerts:
+        print("=" * 36)
+        print("        SECURITY ALERT")
+        print("=" * 36)
+        print(f"Alert Type : {alert['type']}")
+        print(f"Source IP  : {alert['ip']}")
+        print(f"Attempts   : {alert['attempts']}")
+        print("=" * 36)            
