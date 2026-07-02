@@ -6,6 +6,8 @@ Severity   : LOW
 Source IP  : 185.23.44.10
 Username   : admin
 Attempts   : 5
+First Seen : 2026-06-26 10:01:15
 Last Seen  : 2026-06-26 10:01:25
+Duration   : 10 seconds
 ====================================
 

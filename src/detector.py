@@ -1,3 +1,5 @@
+from datetime import datetime
+
 def detect_brute_force(events, threshold=5):
     failed_attempts = {}
     alerts = []
@@ -10,6 +12,7 @@ def detect_brute_force(events, threshold=5):
                 failed_attempts[ip] = {
                     "attempts": 0,
                     "username": event["username"],
+                    "first_seen": event["timestamp"],
                     "last_seen": event["timestamp"]
                 }
 
@@ -28,13 +31,28 @@ def detect_brute_force(events, threshold=5):
             else:
                 severity = "LOW"
 
+            start_time = datetime.strptime(
+                data["first_seen"],
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+            end_time = datetime.strptime(
+                data["last_seen"],
+                "%Y-%m-%d %H:%M:%S"
+            )
+
+            duration = int((end_time - start_time).total_seconds())
+
+
             alerts.append({
                 "type": "BRUTE_FORCE",
                 "severity": severity,
                 "ip": ip,
                 "username": data["username"],
                 "attempts": attempts,
+                "first_seen": data["first_seen"],
                 "last_seen": data["last_seen"],
+                "duration": duration
             })
 
     return alerts        

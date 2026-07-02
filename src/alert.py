@@ -9,7 +9,9 @@ def save_alerts(alerts, report_file):
             file.write(f"Source IP  : {alert['ip']}\n")
             file.write(f"Username   : {alert['username']}\n")
             file.write(f"Attempts   : {alert['attempts']}\n")
+            file.write(f"First Seen : {alert['first_seen']}\n")
             file.write(f"Last Seen  : {alert['last_seen']}\n")
+            file.write(f"Duration   : {alert['duration']} seconds\n")
             file.write("=" * 36 + "\n\n")
             
 
@@ -27,5 +29,7 @@ def display_alerts(alerts):
         print(f"Source IP  : {alert['ip']}")
         print(f"Username   : {alert['username']}")
         print(f"Attempts   : {alert['attempts']}")
+        print(f"First Seen : {alert['first_seen']}")
         print(f"Last Seen  : {alert['last_seen']}")
+        print(f"Duration   : {alert['duration']} seconds")
         print("=" * 36)            
