@@ -11,3 +11,28 @@ Last Seen  : 2026-06-26 10:01:25
 Duration   : 10 seconds
 ====================================
 
+====================================
+        SECURITY ALERT
+====================================
+Alert Type : BRUTE_FORCE
+Severity   : LOW
+Source IP  : 10.0.0.50
+Username   : admin
+Attempts   : 5
+First Seen : 2026-06-26 11:00:01
+Last Seen  : 2026-06-26 11:00:09
+Duration   : 8 seconds
+====================================
+
+====================================
+        SECURITY ALERT
+====================================
+Alert Type : PASSWORD_SPRAYING
+Severity   : MEDIUM
+Source IP  : 10.0.0.50
+Users Targeted : 5
+First Seen : 2026-06-26 11:00:01
+Last Seen  : 2026-06-26 11:00:09
+Duration   : 8 seconds
+====================================
+
