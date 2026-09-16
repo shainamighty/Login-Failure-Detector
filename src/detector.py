@@ -78,6 +78,8 @@ def detect_password_spraying(events, threshold=5):
     for ip, data in failed_users.items():
         if len(data["users"]) >= threshold:
 
+            targeted_users = sorted(data["users"])
+
             start_time = datetime.strptime(
                 data["first_seen"],
                 "%Y-%m-%d %H:%M:%S"
@@ -95,6 +97,7 @@ def detect_password_spraying(events, threshold=5):
                 "severity": "MEDIUM",
                 "ip": ip,
                 "users_targeted": len(data["users"]),
+                "targeted_users": targeted_users,
                 "first_seen": data["first_seen"],
                 "last_seen": data["last_seen"],
                 "duration": duration

@@ -14,6 +14,7 @@ def save_alerts(alerts, report_file):
 
             elif alert["type"] == "PASSWORD_SPRAYING":
                 file.write(f"Users Targeted : {alert['users_targeted']}\n")
+                file.write(f"Targeted Users : {', '.join(alert['targeted_users'])}\n")
 
             file.write(f"First Seen : {alert['first_seen']}\n")
             file.write(f"Last Seen  : {alert['last_seen']}\n")
@@ -40,6 +41,7 @@ def display_alerts(alerts):
 
         elif alert["type"] == "PASSWORD_SPRAYING":
             print(f"Users Targeted : {alert['users_targeted']}")
+            print(f"Targeted Users : {', '.join(alert['targeted_users'])}")
 
         print(f"First Seen : {alert['first_seen']}")
         print(f"Last Seen  : {alert['last_seen']}")
