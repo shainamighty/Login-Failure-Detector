@@ -107,3 +107,61 @@ def test_password_spraying_counts_unique_users():
     alerts = detect_password_spraying(events)
 
     assert alerts == []
+
+
+
+def test_brute_force_within_time_window():
+    events = create_failed_events(5)
+
+    alerts = detect_brute_force(
+        events,
+        threshold=5,
+        window_seconds=300
+    )
+
+    assert len(alerts) == 1
+    assert alerts[0]["attempts"] == 5
+    assert alerts[0]["duration"] == 4
+
+
+def test_brute_force_outside_time_window():
+    events = [
+        {
+            "timestamp": "2026-06-26 10:00:00",
+            "event": "FAILED_LOGIN",
+            "username": "admin",
+            "ip": "10.0.0.50"
+        },
+        {
+            "timestamp": "2026-06-26 10:02:00",
+            "event": "FAILED_LOGIN",
+            "username": "admin",
+            "ip": "10.0.0.50"
+        },
+        {
+            "timestamp": "2026-06-26 10:04:00",
+            "event": "FAILED_LOGIN",
+            "username": "admin",
+            "ip": "10.0.0.50"
+        },
+        {
+            "timestamp": "2026-06-26 10:06:00",
+            "event": "FAILED_LOGIN",
+            "username": "admin",
+            "ip": "10.0.0.50"
+        },
+        {
+            "timestamp": "2026-06-26 10:08:00",
+            "event": "FAILED_LOGIN",
+            "username": "admin",
+            "ip": "10.0.0.50"
+        }
+    ]
+
+    alerts = detect_brute_force(
+        events,
+        threshold=5,
+        window_seconds=300
+    )
+
+    assert alerts == []
