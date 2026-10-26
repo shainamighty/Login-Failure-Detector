@@ -50,7 +50,7 @@ Login-Failure-Detector/
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/LeanGnzlz/Login-Failure-Detector.git
 cd Login-Failure-Detector
 ```
 
