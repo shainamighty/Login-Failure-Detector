@@ -3,7 +3,6 @@ def read_logs(file_path):
 
     with open(file_path, "r") as file:
         for line in file:
-
             if not line.strip():
                 continue
 
@@ -12,11 +11,16 @@ def read_logs(file_path):
             if len(parts) != 4:
                 continue
 
+            parts = [part.strip() for part in parts]
+
+            if not all(parts):
+                continue
+
             event = {
-                "timestamp": parts[0].strip(),
-                "event": parts[1].strip(),
-                "username": parts[2].strip(),
-                "ip": parts[3].strip()
+                "timestamp": parts[0],
+                "event": parts[1],
+                "username": parts[2],
+                "ip": parts[3]
             }
 
             events.append(event)

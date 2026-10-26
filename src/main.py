@@ -13,6 +13,3 @@ alerts.extend(spraying_alerts)
 save_alerts(alerts, "reports/security_alerts.txt")
 
 display_alerts(alerts)
-
-if not alerts:
-    print("No security alerts detected.")

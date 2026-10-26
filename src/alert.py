@@ -1,25 +1,48 @@
+
+from pathlib import Path
+
+
+def format_alert(alert):
+    lines = [
+        "=" * 36,
+        "        SECURITY ALERT",
+        "=" * 36,
+        f"Alert Type : {alert['type']}",
+        f"Severity   : {alert['severity']}",
+        f"Source IP  : {alert['ip']}"
+    ]
+
+    if alert["type"] == "BRUTE_FORCE":
+        lines.append(f"Username   : {alert['username']}")
+        lines.append(f"Attempts   : {alert['attempts']}")
+
+    elif alert["type"] == "PASSWORD_SPRAYING":
+        lines.append(
+            f"Users Targeted : {alert['users_targeted']}"
+        )
+        lines.append(
+            f"Targeted Users : {', '.join(alert['targeted_users'])}"
+        )
+
+    lines.extend([
+        f"First Seen : {alert['first_seen']}",
+        f"Last Seen  : {alert['last_seen']}",
+        f"Duration   : {alert['duration']} seconds",
+        "=" * 36
+    ])
+
+    return "\n".join(lines)
+
+
 def save_alerts(alerts, report_file):
-    with open(report_file, "w") as file:
+    report_path = Path(report_file)
+
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with report_path.open("w", encoding="utf-8") as file:
         for alert in alerts:
-            file.write("=" * 36 + "\n")
-            file.write("        SECURITY ALERT\n")
-            file.write("=" * 36 + "\n")
-            file.write(f"Alert Type : {alert['type']}\n")
-            file.write(f"Severity   : {alert['severity']}\n")
-            file.write(f"Source IP  : {alert['ip']}\n")
-
-            if alert["type"] == "BRUTE_FORCE":
-                file.write(f"Username   : {alert['username']}\n")
-                file.write(f"Attempts   : {alert['attempts']}\n")
-
-            elif alert["type"] == "PASSWORD_SPRAYING":
-                file.write(f"Users Targeted : {alert['users_targeted']}\n")
-                file.write(f"Targeted Users : {', '.join(alert['targeted_users'])}\n")
-
-            file.write(f"First Seen : {alert['first_seen']}\n")
-            file.write(f"Last Seen  : {alert['last_seen']}\n")
-            file.write(f"Duration   : {alert['duration']} seconds\n")
-            file.write("=" * 36 + "\n\n")
+            file.write(format_alert(alert))
+            file.write("\n\n")
 
 
 def display_alerts(alerts):
@@ -28,22 +51,4 @@ def display_alerts(alerts):
         return
 
     for alert in alerts:
-        print("=" * 36)
-        print("        SECURITY ALERT")
-        print("=" * 36)
-        print(f"Alert Type : {alert['type']}")
-        print(f"Severity   : {alert['severity']}")
-        print(f"Source IP  : {alert['ip']}")
-
-        if alert["type"] == "BRUTE_FORCE":
-            print(f"Username   : {alert['username']}")
-            print(f"Attempts   : {alert['attempts']}")
-
-        elif alert["type"] == "PASSWORD_SPRAYING":
-            print(f"Users Targeted : {alert['users_targeted']}")
-            print(f"Targeted Users : {', '.join(alert['targeted_users'])}")
-
-        print(f"First Seen : {alert['first_seen']}")
-        print(f"Last Seen  : {alert['last_seen']}")
-        print(f"Duration   : {alert['duration']} seconds")
-        print("=" * 36)
+        print(format_alert(alert))

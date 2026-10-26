@@ -75,3 +75,20 @@ def test_read_logs_preserves_event_order(tmp_path):
         "admin",
         "maria"
     ]
+
+
+def test_read_logs_ignores_lines_with_empty_fields(tmp_path):
+    log_file = tmp_path / "auth.log"
+
+    log_file.write_text(
+        "2026-06-26 10:00:01 | FAILED_LOGIN | admin | \n"
+        "2026-06-26 10:00:02 | FAILED_LOGIN | | 10.0.0.50\n"
+        "2026-06-26 10:00:03 | FAILED_LOGIN | maria | 10.0.0.51\n",
+        encoding="utf-8"
+    )
+
+    events = read_logs(log_file)
+
+    assert len(events) == 1
+    assert events[0]["username"] == "maria"
+    assert events[0]["ip"] == "10.0.0.51"
